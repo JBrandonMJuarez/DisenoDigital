@@ -46,4 +46,26 @@ module tb ();
       .rst_n  (rst_n)     // not reset
   );
 
+initial
+   begin
+      ui_in = 8'b0;
+      uio_in = 8'b0;
+   end
+
+   always
+      begin
+         ui_in = 8'b0;
+         uio_in = 8'b0;
+         #100;
+         ui_in = 8'b0;
+         uio_in = 8'b11111111;
+         #100;
+         ui_in = 8'b11111111;
+         uio_in = 8'b0;
+         #100;
+         ui_in = 8'b11111111;
+         uio_in = 8'b11111111;
+         #100;
+      end
+
 endmodule
